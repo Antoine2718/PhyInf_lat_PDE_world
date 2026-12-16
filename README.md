@@ -6,8 +6,6 @@
 
 A scientific machine learning research repository investigating whether embedding **explicit 2D spatial differential operators**, a **PDE residual penalty**, and a **Leray–Hodge divergence-free projection** inside a structured latent world model improves multi-horizon forecasting, out-of-distribution (OOD) generalization, and Cross-Entropy Method (CEM) planning on **2D incompressible Navier–Stokes flows**.
 
-> **Engineering & Scientific Philosophy:** Every claim in this repository is backed by deterministic unit/convergence tests (`pytest`), trajectory-disjoint evaluation splits, controlled baselines/ablations, and **unfiltered reporting of negative results**.
-
 ---
 
 ## Visual Diagnostics & Benchmark Figures
