@@ -38,7 +38,7 @@ A scientific machine learning research repository investigating whether embeddin
 - **What the figure shows:** A time-colored trajectory through the 3D invariant space formed by domain-averaged kinetic energy $E_c$, enstrophy $\Omega = \frac{1}{2\vert{}\Omega\vert{}}\int \omega^2\,d\mathbf{x}$, and palinstrophy $P = \frac{1}{2\vert{}\Omega\vert{}}\int \vert{}\nabla \omega\vert{}^2\,d\mathbf{x}$.
 - **Constructive & analytical insight:** Tracking $(E_c, \Omega, P)$ together acts as a physical "lie detector" for learned fluid dynamics: while viscous 2D flow monotonically dissipates $E_c$ and $\Omega$ in the absence of forcing, palinstrophy $P$ reflects vorticity gradient intensification/stretching. Overlaying latent-decoded trajectories onto this 3D phase manifold provides a crisp diagnostic of whether a PDE-constrained transition preserves physical dissipation geometry or drifts into non-physical energy/gradient regimes.
 
-## 1. Central Research Question
+## 1. Central Question
 
 Standard latent world models (e.g., RSSM / Dreamer-style architectures) parameterize latent dynamics using unconstrained neural networks (`GRU`, `ConvNet`, or `Transformer` blocks). While expressive, unconstrained transitions can drift out-of-distribution over multi-step rollouts or learn arbitrary latent gauge symmetries with no physical structure.
 
