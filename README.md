@@ -27,7 +27,7 @@ A scientific machine learning research repository investigating whether embeddin
 - **Constructive & analytical insight:** The opposing shear bands and projected contours confirm periodic boundary handling and roll-up modulation, while the jagged stair-stepping along steep vorticity fronts reveals coarse-grid discretization pressure (`delta = 0.06` on a coarse grid). For a latent world model, sharp shear gradients are precisely where finite-difference truncation error and Gibbs/aliasing ringing can enter the latent state—making a higher-resolution reference grid ($128 \times 128$) and divergence-free projection diagnostic essential when evaluating shear-layer OOD transfer.
 
 ### 3. Spatio-Temporal Kinetic Energy Cascade $\log_{10} E(k, t)$
-![Spatio-Temporal Kinetic Energy Cascade](artifacts/plots_3d/turbulence_spectrum_spacetime_3d.jpg)
+![Spatio-Temporal Kinetic Energy Cascade](artifacts/plots_3d/turbulence_spectrum_spacetime_3d.png)
 
 - **What the figure shows:** A 3D spatio-temporal surface mapping wavenumber $k$, simulation time $t$, and log-scaled shell-averaged kinetic energy $\log_{10} E(k, t)$ during decaying 2D turbulence.
 - **Constructive & analytical insight:** The steep drop-off toward high wavenumbers and progressive attenuation over time demonstrate viscous damping and spectral energy localization without blow-up across the $2/3$ dealiasing range. Comparing a predicted rollout's $\log_{10} E(k, t)$ surface against this ground-truth sheet is far more informative than scalar $L^2$ error alone: a model can achieve moderate pixel/field $L^2$ error while over-smoothing high-$k$ eddies or under-dissipating small scales.
