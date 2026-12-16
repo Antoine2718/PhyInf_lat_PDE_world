@@ -1,0 +1,14 @@
+experiment:
+  name: ns2d_benchmark_5seeds
+  seeds: [42, 101, 202, 303, 404]
+  grid_size: 32
+  img_size: 32
+  latent_grid: 8
+  num_traj: 64
+  seq_len: 10
+  epochs: 10
+  dt_obs: 0.05
+  nu_train: 0.002
+  nu_ood: 0.0002
+  device: "auto"
+  output_dir: "artifacts/benchmark_run"
