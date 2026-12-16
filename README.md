@@ -10,6 +10,34 @@ A scientific machine learning research repository investigating whether embeddin
 
 ---
 
+## Visual Diagnostics & Benchmark Figures
+
+> **Git / Artifacts Note:** The plots below are referenced from `artifacts/` (e.g., `artifacts/benchmark_run/` and `artifacts/plots_3d/`). Ensure those image files are tracked in Git (or exempt from `.gitignore`) so GitHub renders them directly in this README.
+
+### 1. Multi-Horizon Forecast Error & True-Solver CEM Planning
+![Multi-Horizon Forecast Error & CEM Planning](artifacts/benchmark_run/fig1_horizon_and_planning.png)
+
+- **What the figure shows:** On the left, multi-step relative $L^2$ rollout error across baselines and ablations; on the right, closed-loop planning objective costs evaluated directly inside the ground-truth pseudo-spectral Navier–Stokes solver.
+- **Constructive & analytical insight:** On the initial single-seed run (`seed = 42`, `grid_size = 32`, `epochs = 10`), the trivial **persistence** baseline (`0.0632` final-horizon relative $L^2$ error) outperforms every learned latent and FNO model (`~1.09–1.12`), while true-solver planning costs cluster tightly near `-0.0495` across zero action, latent CEM, random shooting, and true-solver CEM. This immediately diagnoses two actionable bottlenecks rather than hiding them: (1) a range/activation mismatch between signed physical fields $(u, v, \omega)$ and the `[0, 1]` sigmoid decoder head, and (2) weak control authority relative to the quadratic effort penalty over a short horizon. Next step: replace the terminal sigmoid bottleneck with linear/affine channel scaling and test longer horizons ($T \ge 20$) with stronger forcing before drawing conclusions on PDE inductive bias.
+
+### 2. Double Shear Layer — 3D Vorticity Sheet & Speed Field
+![Double Shear Layer 3D Vorticity Sheet](artifacts/plots_3d/shear_layer_vorticity_3d.jpg)
+
+- **What the figure shows:** A 3D surface plot of vorticity $\omega(x, y)$ colored by velocity magnitude $\Vert{}\mathbf{u}(x, y)\Vert{}$, paired with filled vorticity contours projected onto the bottom plane for the periodic double shear layer.
+- **Constructive & analytical insight:** The opposing shear bands and projected contours confirm periodic boundary handling and roll-up modulation, while the jagged stair-stepping along steep vorticity fronts reveals coarse-grid discretization pressure (`delta = 0.06` on a coarse grid). For a latent world model, sharp shear gradients are precisely where finite-difference truncation error and Gibbs/aliasing ringing can enter the latent state—making a higher-resolution reference grid ($128 \times 128$) and divergence-free projection diagnostic essential when evaluating shear-layer OOD transfer.
+
+### 3. Spatio-Temporal Kinetic Energy Cascade $\log_{10} E(k, t)$
+![Spatio-Temporal Kinetic Energy Cascade](artifacts/plots_3d/turbulence_spectrum_spacetime_3d.jpg)
+
+- **What the figure shows:** A 3D spatio-temporal surface mapping wavenumber $k$, simulation time $t$, and log-scaled shell-averaged kinetic energy $\log_{10} E(k, t)$ during decaying 2D turbulence.
+- **Constructive & analytical insight:** The steep drop-off toward high wavenumbers and progressive attenuation over time demonstrate viscous damping and spectral energy localization without blow-up across the $2/3$ dealiasing range. Comparing a predicted rollout's $\log_{10} E(k, t)$ surface against this ground-truth sheet is far more informative than scalar $L^2$ error alone: a model can achieve moderate pixel/field $L^2$ error while over-smoothing high-$k$ eddies or under-dissipating small scales.
+
+### 4. 3D Phase Trajectory of Physical Invariants $(E_c, \Omega, P)$
+![3D Physical Invariants Phase Trajectory](artifacts/plots_3d/turbulence_invariants_3d.png)
+
+- **What the figure shows:** A time-colored trajectory through the 3D invariant space formed by domain-averaged kinetic energy $E_c$, enstrophy $\Omega = \frac{1}{2\vert{}\Omega\vert{}}\int \omega^2\,d\mathbf{x}$, and palinstrophy $P = \frac{1}{2\vert{}\Omega\vert{}}\int \vert{}\nabla \omega\vert{}^2\,d\mathbf{x}$.
+- **Constructive & analytical insight:** Tracking $(E_c, \Omega, P)$ together acts as a physical "lie detector" for learned fluid dynamics: while viscous 2D flow monotonically dissipates $E_c$ and $\Omega$ in the absence of forcing, palinstrophy $P$ reflects vorticity gradient intensification/stretching. Overlaying latent-decoded trajectories onto this 3D phase manifold provides a crisp diagnostic of whether a PDE-constrained transition preserves physical dissipation geometry or drifts into non-physical energy/gradient regimes.
+
 ## 1. Central Research Question
 
 Standard latent world models (e.g., RSSM / Dreamer-style architectures) parameterize latent dynamics using unconstrained neural networks (`GRU`, `ConvNet`, or `Transformer` blocks). While expressive, unconstrained transitions can drift out-of-distribution over multi-step rollouts or learn arbitrary latent gauge symmetries with no physical structure.
