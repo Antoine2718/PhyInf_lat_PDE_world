@@ -95,7 +95,7 @@ $$\frac{\partial \omega}{\partial t} + \mathbf{u} \cdot \nabla \omega = \nu \nab
 
 ### Initial Experimental Run (`seed = 42`, `grid_size = 32`, `latent_grid = 8`, `epochs = 10`)
 
-> **Key Takeaway (Negative Result on Short-Horizon Forecast Accuracy):** Under the current training budget (`10` epochs on `64` trajectories, `dt_obs = 0.05`) and unconstrained linear observation scaling vs. a `[0, 1]` sigmoid decoder output, **none of the learned latent or FNO models outperform the trivial persistence baseline (`0.0632` relative $L^2$ error)**. All learned models cluster around `1.05–1.12` relative $L^2$ error on both in-distribution and OOD tests.
+**Key Takeaway (Negative Result on Short-Horizon Forecast Accuracy):** Under the current training budget (`10` epochs on `64` trajectories, `dt_obs = 0.05`) and unconstrained linear observation scaling vs. a `[0, 1]` sigmoid decoder output, **none of the learned latent or FNO models outperform the trivial persistence baseline (`0.0632` relative $L^2$ error)**. All learned models cluster around `1.05–1.12` relative $L^2$ error on both in-distribution and OOD tests.
 
 | Model / Variant | Final Horizon Rel. $L^2$ $\downarrow$ | OOD Viscosity ($\nu = 2\cdot 10^{-4}$) Rel. $L^2$ $\downarrow$ | OOD IC (Shear Layer) Rel. $L^2$ $\downarrow$ | Train Time (s) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -108,7 +108,6 @@ $$\frac{\partial \omega}{\partial t} + \mathbf{u} \cdot \nabla \omega = \nu \nab
 | **Hybrid PDE + Leray Proj.** | `1.1158` | `1.1122` | `1.0819` | `0.26` |
 | **Ablation: No Explicit Operator** | `1.1185` | `1.1204` | `1.0689` | `0.16` |
 
-*(Note: Single-seed run `seed = 42` shown above; multi-seed runs across 5 seeds `[42, 101, 202, 303, 404]` are supported out-of-the-box via `--seeds` to compute mean ± std.)*
 
 ### Closed-Loop CEM Planning Evaluated in the True NS2D Solver
 
