@@ -1,6 +1,5 @@
 # Physics-Informed Latent World Model on 2D Incompressible Navier–Stokes
 
-[![CI](https://github.com/Antoine2718/PhyInf_lat_PDE_world/actions/workflows/ci.yml/badge.svg)](https://github.com/Antoine2718/PhyInf_lat_PDE_world/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
