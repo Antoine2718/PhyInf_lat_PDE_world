@@ -12,8 +12,6 @@ A scientific machine learning research repository investigating whether embeddin
 
 ## Visual Diagnostics & Benchmark Figures
 
-> **Git / Artifacts Note:** The plots below are referenced from `artifacts/` (e.g., `artifacts/benchmark_run/` and `artifacts/plots_3d/`). Ensure those image files are tracked in Git (or exempt from `.gitignore`) so GitHub renders them directly in this README.
-
 ### 1. Multi-Horizon Forecast Error & True-Solver CEM Planning
 ![Multi-Horizon Forecast Error & CEM Planning](artifacts/benchmark_run/fig1_horizon_and_planning.png)
 
